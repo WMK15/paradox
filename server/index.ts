@@ -3,9 +3,9 @@ import { createReadStream, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { extname, resolve, sep } from 'node:path'
-import { parseAction } from '../src/story.ts'
+import { parseAction, reply } from '../src/story.ts'
 import type { State } from '../src/story.ts'
-import { answer, modelEnabled } from './intent.ts'
+import { answer } from './intent.ts'
 import { openStore } from './store.ts'
 import { createVoice } from './voice.ts'
 
@@ -67,8 +67,7 @@ function startRoom(req: IncomingMessage, res: ServerResponse) {
 function session(id: string, story: State) {
   return {
     story,
-    voice: { available: voice.available, judgeAccess: voice.judgeAccess, ...voice.status(id), from: voice.available ? process.env.TWILIO_FROM : undefined },
-    modelEnabled
+    voice: { available: voice.available, judgeAccess: voice.judgeAccess, ...voice.status(id), from: voice.available ? process.env.TWILIO_FROM : undefined }
   }
 }
 
@@ -175,13 +174,9 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string) {
       return
     }
     dialogueRate.set(id, next)
-    const result = await answer(current, body.message.trim())
-    const latest = store.read(id)
-    if (!latest || latest.sequence !== current.sequence) {
-      respond(res, 409, { error: 'The shift changed while Evelyn was replying.', session: latest ? session(id, latest) : undefined })
-      return
-    }
-    respond(res, 200, { ...result, revision: latest.revision })
+    // Browser text uses authored replies only. Model recognition stays on the signed phone flow.
+    const result = reply(current, body.message.trim())
+    respond(res, 200, { ...result, revision: current.revision })
     return
   }
   if (path === '/api/call') {

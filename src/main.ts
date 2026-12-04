@@ -9,7 +9,7 @@ import type { Action, Proof, State } from './story.ts'
 type ObjectId = 'phone' | 'proof' | 'waiver' | 'routing' | 'assignment' | 'test' | 'ledger' | 'seal'
 type Channel = 'phone' | 'text' | null
 type Voice = { available: boolean; judgeAccess?: boolean; state: string; from?: string; proposal?: Action; proposalId?: string; caption?: string; revision?: number }
-type Session = { story: State; voice: Voice; modelEnabled?: boolean }
+type Session = { story: State; voice: Voice }
 type Pending = { action: Action; revision: number; id: string; voiceProposal?: string }
 
 const app = document.querySelector<HTMLDivElement>('#app')!
@@ -73,7 +73,6 @@ app.innerHTML = `
               <input id="message" name="message" placeholder="Ask Evelyn a question" maxlength="400" required>
               <button type="submit" aria-label="Send message">Send</button>
             </form>
-            <p id="model-note" class="model-note" hidden>Questions may be processed by the configured AI provider.</p>
             <div class="line-options text-switch"><button id="from-text" data-open="phone" data-room-focus="phone">Switch to phone</button></div>
           </div>
           <div id="phone-line" hidden>
@@ -127,7 +126,6 @@ let epoch = 0
 let waiting = false
 let sending = false
 let endingSeen = false
-let modelEnabled = false
 
 function text(id: string, value: string) { element(id).textContent = value }
 
@@ -193,7 +191,6 @@ function render() {
   }
   element('start-line').hidden = Boolean(channel)
   element('text-line').hidden = channel !== 'text'
-  element('model-note').hidden = !modelEnabled
   element('phone-line').hidden = channel !== 'phone'
   element<HTMLButtonElement>('ring').disabled = !ready || !online || !voice.available
   element<HTMLButtonElement>('text-mode').disabled = !ready
@@ -229,7 +226,6 @@ function acceptSession(snapshot: Session) {
   const changed = ready && story.revision !== snapshot.story.revision
   story = snapshot.story
   voice = snapshot.voice
-  modelEnabled = Boolean(snapshot.modelEnabled)
   if (!ready && channel === 'text' && !story.ending) addMessage('Evelyn', greeting(story))
   if (!ready && activeCall.has(voice.state)) setChannel('phone')
   ready = true
