@@ -1,5 +1,7 @@
 # Architecture
 
+The first build uses a single Node 24 process, a Vite and Three.js browser interface and SQLite on a persistent volume. The server owns both the story commands and the Conversation Relay socket. This keeps a committed revision and its phone notification in one process for the handset test. The browser refetches signed-session snapshots with modest polling. The managed stack below remains a candidate if tested capacity requires it.
+
 ## Story authority
 
 Start with one shared TypeScript story module and one durable store. The story module derives Daniel’s fate, proof variants and ending from the [causal tables](causality.md). It has no browser, provider, model or database dependency. Version the authored definitions with the story so a deployment cannot silently change an open session’s rules.

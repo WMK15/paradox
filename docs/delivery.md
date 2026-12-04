@@ -2,14 +2,14 @@
 
 ## Hackathon review
 
-The project brief gives all five criteria equal weight and lists technological implementation as the first tie-breaker. The assessment below is based on the design. A judge-facing claim needs the evidence in its row.
+Devpost gives all five criteria equal weight and uses technological implementation as the first tie-breaker. A judge-facing claim needs the evidence in its row. [Official rules](https://twilio.devpost.com/rules)
 
 | Criterion | Weight | Assessment | Evidence to show |
 | --- | ---: | --- | --- |
 | Technological implementation | 20% | The key dependency is a real phone call that stays coherent while authoritative state changes in the browser. An interruption or a stale response could expose the join. | Show a real Twilio call, a natural interruption and a confirmed assignment change. The same call continues as the proof tray updates and Evelyn answers from the new revision. Keep a redacted trace of one call, one accepted action and one published revision. Measure the latency and recovery gates in the voice plan. |
 | Design | 20% | The proof tray can teach cause and effect with very little interface. A legible receipt and believable character response matter more than visual complexity. | Let a first-time player find the assignment control and identify which document changed. Show the same essential actions and evidence through keyboard navigation and the text presentation. Verify that the player can explain the cost of Release before choosing it. |
 | Potential impact | 20% | The case is stronger for short narrative games and escape-room audiences than for a broad product market. Its value depends on the phone making players feel directly responsible for a person. | Ask players what they tried to save, whether they would replay for another outcome, and what changed because the voice was on their phone. Record counts and anonymised observations from the playtest. Limit impact claims to that sample. |
-| Innovation | 20% | The interesting mechanic is questioning a character whose memory changes during the conversation. A phone call plus a document viewer would leave that claim unproven. | Ask Evelyn about Daniel, move him to the Annex, then ask the same question on the same call. Pair her different answer with the superseded and current proof sheets. Show that she cannot recover the first memory even when the player still can. |
+| Innovation and idea | 20% | The mechanic is questioning a character whose memory changes during the conversation. | Ask Evelyn about Daniel, move him to the Annex, then ask the same question on the same call. Pair her different answer with the superseded and current proof sheets. Show that she cannot recover the first memory even when the player still can. |
 | Presentation | 20% | The signature moment can fit in the opening minute. Conveying the ethical cost of the ending in the time remaining is the harder edit. | Use one uninterrupted before-and-after sequence, caption the phone dialogue and make the Release receipt readable. Finish with the playable link, the repository link and a short account of how Twilio, the story rules and the room connect. |
 
 ## Release gates
@@ -58,11 +58,11 @@ If the presentation call fails, show the previously captured real call and label
 
 ## Submission and availability
 
-The [Devpost event listing](https://devpost.com/hackathons?challenge_type%5B%5D=online&managed_by_devpost_badge=1) lists the Twilio Voice AI Hackathon from 1 December 2026 to 25 January 2027. The existing project brief records a cutoff of 17:00 Pacific on 25 January (01:00 GMT on 26 January) and judging through 16 February 2027. The event listing confirms the submission day. Verify the cutoff time, judging end date, exact criteria, tie-breaker, track and credit terms against the full official rules before relying on them.
+Submission closes at 17:00 Pacific on 25 January 2027 (01:00 GMT on 26 January). Judging runs from 4 February at 09:00 Pacific through 16 February at 17:00 Pacific. Keep the game free and available to judges for that entire window. [Official rules](https://twilio.devpost.com/rules)
 
-- Submit for Track 2, Voice-First NPC, with working eligible Twilio voice integration, a playable URL and usable dial-in or web-triggered outbound calling instructions. Make the demo free to access through the judging window. Publish supported destinations and any carrier charges a dial-in user could incur.
+- Submit for Track 2, Voice-First NPC, with a working eligible Twilio and AI backend, the project’s Twilio phone number, a playable URL and usable dial-in or web-triggered outbound calling instructions. Make the demo free to access through the judging window. Publish supported destinations and any carrier charges a dial-in user could incur. Keep personal numbers out of the video.
 - Keep the GitHub repository public with its detectable MIT licence, setup instructions, project description and a concise data-use explanation. Include a public YouTube video under three minutes as specified in the brief. Use original or licensed text, voices, fonts, art and audio with provenance. Paradox uses independent assets and story material. Keep Aevor and Calgwin materials outside the repository and demo.
-- The earlier brief lists $25 in Twilio credits, a 22 January deadline at noon Pacific, a processing pause from 23 December to 4 January and expiry at submission. Verify those terms before applying. Calculate judging costs separately using the chosen destinations, funded number, Twilio voice and relay minutes, model and hosting costs. Confirm rate limits, spending limits and who can restore service after caps or failures before publishing.
+- Registered eligible entrants can request $25 in Twilio credits until 22 January at noon Pacific. Processing pauses from 23 December to 4 January. The credit expires at submission. Calculate judging costs separately using the chosen destinations, funded number, Twilio voice and relay minutes, model and hosting costs. Confirm rate limits, spending limits and who can restore service after caps or failures before publishing. [Official rules](https://twilio.devpost.com/rules)
 
 ## Risks to resolve
 
@@ -72,6 +72,6 @@ The [Devpost event listing](https://devpost.com/hackathons?challenge_type%5B%5D=
 | Latency or revision drift | Match call and browser revision in test traces and measure what the handset actually plays, especially after an interruption or mid-sentence change. Apply the hosting decision in the voice plan before content polish. |
 | Room scope | Prove the proof-tray swap at final viewer scale before modelling background props. Use the cut order if the scene fails the loading or accessibility gate. |
 | Emotional clarity | Check whether uncoached players can distinguish saving Daniel from getting his evidence filed and whether the call loss lands as a deliberate cost. Tighten the authored beats and prop labels if either answer is unclear. |
-| Submission eligibility | The detailed rules, phone routes, provider and budget are open. Reconfirm the live path, supported destinations and precise time windows before entering. |
+| Submission eligibility | Test the separately configured judge route with an opted-in handset outside the team allowlist, confirm funding throughout judging, and verify a model-assisted handset turn before entering. |
 
 [Product and gameplay](product.md) · [Narrative](narrative.md) · [Causality](causality.md) · [Paper playthroughs](playthroughs.md) · [Art direction](art-direction.md) · [Voice plan](voice.md)
