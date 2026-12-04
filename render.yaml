@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: paradox-bracken-relay
+    runtime: node
+    plan: starter
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: paradox-data
+      mountPath: /opt/render/project/src/storage
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.3
+      - key: HOST
+        value: 0.0.0.0
+      - key: PARADOX_DATA
+        value: /opt/render/project/src/storage/paradox.sqlite
